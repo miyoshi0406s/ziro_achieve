@@ -148,7 +148,7 @@
         border-radius: 999px; font-size: .7rem; font-weight: 700; vertical-align: middle; white-space: nowrap;
       }
       .meta { margin: .25rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-size: .78rem; color: var(--dim); }
-      .pc-badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-weight: 700; }
+      .pc-badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-weight: 700; background: var(--teal-soft); color: var(--teal); }
       .empty { padding: 4rem 0; text-align: center; font-size: .92rem; color: var(--dim); }
       footer { margin-top: 2.5rem; text-align: center; }
       footer .dots { font-family: var(--font-dot); font-size: .9rem; color: var(--dim); margin: 0; overflow-wrap: anywhere; }
@@ -281,7 +281,7 @@
             var meta = "";
             if (metaParts || p.pc) {
               meta = '<p class="meta">' + (metaParts ? "<span>" + esc(metaParts) + "</span>" : "") +
-                (p.pc ? '<span class="pc-badge" style="background:' + cat.soft + ";color:" + cat.color + '">' + cat.pcLabel + "：" + esc(p.pc) + "</span>" : "") +
+                (p.pc ? '<span class="pc-badge">' + cat.pcLabel + "：" + esc(p.pc) + "</span>" : "") +
                 "</p>";
             }
             return '<li><div class="row"><span class="mark' + (p.gmAble ? " on" : "") + '" aria-hidden="true">' + (p.gmAble ? "✰" : "❑") + "</span>" +
