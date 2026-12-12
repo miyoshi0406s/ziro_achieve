@@ -153,7 +153,7 @@
       section.cat { margin-top: 1.75rem; }
       section.cat h2 { margin: 0; text-align: center; font-family: var(--font-dot); font-weight: 400; font-size: 1.55rem; }
       .cat-meta { margin: .15rem 0 0; text-align: center; font-size: .78rem; color: var(--dim); }
-      .cat-meta .gm-legend-coc { color: var(--kp-text); font-size: .88rem; font-weight: 900; }
+      .cat-meta .gm-legend { color: var(--kp-text); font-size: .88rem; font-weight: 900; }
       ul.plays {
         margin: .75rem 0 0; padding: 0; list-style: none;
         background: var(--surface); border: 1px solid var(--border);
@@ -166,12 +166,10 @@
       .body { min-width: 0; flex: 1; }
       .title { margin: 0; font-size: .95rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
       .badge {
-        display: inline-block; margin-left: .5rem; padding: .1rem .55rem;
-        border-radius: 999px; font-size: .7rem; font-weight: 700; vertical-align: middle; white-space: nowrap;
-      }
-      .badge-coc {
-        padding: .18rem .7rem; background: var(--kp-bg); color: var(--kp-fg);
+        display: inline-block; margin-left: .5rem; padding: .18rem .7rem;
+        border-radius: 999px; background: var(--kp-bg); color: var(--kp-fg);
         font-size: .82rem; font-weight: 900; letter-spacing: .04em;
+        vertical-align: middle; white-space: nowrap;
       }
       .meta { margin: .25rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-size: .78rem; color: var(--dim); }
       .pc-badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-weight: 700; background: var(--teal-soft); color: var(--teal); }
@@ -400,11 +398,11 @@
             }
             return '<li><div class="row"><span class="mark' + (p.gmAble ? " on" : "") + '" aria-hidden="true">' + (p.gmAble ? "✰" : "❑") + "</span>" +
               '<div class="body"><p class="title">' + esc(p.title) +
-              (p.gmAble ? '<span class="badge badge-' + cat.key + '"' + (cat.key === "coc" ? "" : ' style="background:' + cat.soft + ";color:" + cat.color + '"') + ">" + cat.gmLabel + "</span>" : "") +
+              (p.gmAble ? '<span class="badge">' + cat.gmLabel + "</span>" : "") +
               "</p>" + meta + "</div></div></li>";
           }).join("");
           return '<section class="cat"><h2 style="color:' + cat.color + '">' + esc(cat.heading) + "</h2>" +
-            '<p class="cat-meta">' + items.length + "件" + (state.sortMode === "kana" ? "・50音順" : "") + '　<span class="gm-legend gm-legend-' + cat.key + '">✰⇢' + cat.gmLabel + "</span></p>" +
+            '<p class="cat-meta">' + items.length + "件" + (state.sortMode === "kana" ? "・50音順" : "") + '　<span class="gm-legend">✰⇢' + cat.gmLabel + "</span></p>" +
             '<ul class="plays">' + rows + "</ul></section>";
         }).join("");
       }
